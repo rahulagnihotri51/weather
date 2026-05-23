@@ -37,9 +37,22 @@ function getWeather() {
     });
 }
 
-/* 🔹 UPDATE WEATHER UI */
+/* UPDATE WEATHER UI */
 function updateWeather(data) {
   currentData = data;
+
+  // Hide empty state, show weather data
+  const emptyState = document.getElementById("empty-state");
+  const weatherData = document.getElementById("weather-data");
+  const searchHint = document.getElementById("search-hint");
+  const unitToggle = document.getElementById("unit-toggle");
+  const aqSection = document.getElementById("airquality-section");
+
+  if (emptyState) emptyState.classList.add("hidden");
+  if (weatherData) weatherData.classList.remove("hidden");
+  if (searchHint) searchHint.classList.add("hidden");
+  if (unitToggle) unitToggle.classList.remove("hidden");
+  if (aqSection) aqSection.classList.remove("hidden");
 
   document.getElementById("name").innerText =
     `${data.location.name}, ${data.location.country}`;
@@ -56,7 +69,7 @@ function updateWeather(data) {
     "https:" + data.current.condition.icon;
 }
 
-/* 🔹 ENTER KEY SEARCH */
+/* ENTER KEY SEARCH */
 document.getElementById("city").addEventListener("keypress", function (e) {
   if (e.key === "Enter") {
     getWeather();

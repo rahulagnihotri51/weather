@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -13,59 +14,79 @@
 
 <body>
 
-<button id="theme-toggle">🌙 Dark Mode</button>
+  <button id="theme-toggle">🌙 Dark Mode</button>
 
-<h1>Weather Dashboard</h1>
+  <h1>Weather Dashboard</h1>
 
-<div class="search-box" style="position: relative; display: inline-block;">
+  <div class="search-box" style="position: relative; display: inline-block;">
 
-  <input
-    type="text"
-    id="city"
-    placeholder="Enter city name"
-    autocomplete="off"
-  />
+    <input type="text" id="city" placeholder="Enter city name" autocomplete="off" />
 
-  <button onclick="getWeather()">Search</button>
+    <button onclick="getWeather()">Search</button>
 
 
-  <!-- 📍 Geolocation Button -->
-  <button id="geo-btn" onclick="getLocationWeather()" title="Use my location">📍</button>
+    <!-- Geolocation Button -->
+    <button id="geo-btn" onclick="getLocationWeather()" title="Use my location">📍</button>
 
-  <ul id="suggestions-list" class="suggestions-list"></ul>
+    <ul id="suggestions-list" class="suggestions-list"></ul>
 
 
-</div>
+    <!-- Search Guidance Hint -->
+    <p id="search-hint" class="search-hint">Type a city name or use 📍 for your location</p>
 
-<!-- ✅ Unit Toggle Button -->
-<button id="unit-toggle">Switch to °F</button>
-
-<!-- 📍 Geolocation error message -->
-<p id="geo-error" class="hidden geo-error-msg"></p>
-
-<div id="weather-card">
-
-  <!-- ⏳ Loading Spinner -->
-  <div id="loading-spinner" class="spinner hidden">
-    <div class="spinner-circle"></div>
   </div>
 
-  <h2 id="name">City</h2>
+  <!-- Unit Toggle Button -->
+  <button id="unit-toggle" class="hidden">Switch to °F</button>
 
-  <p id="temp">-- °C</p>
+  <!-- Geolocation error message -->
+  <p id="geo-error" class="hidden geo-error-msg"></p>
 
-  <p id="condition"></p>
+  <div id="weather-card">
 
-  <img id="icon" alt="">
+    <!-- Loading Spinner -->
+    <div id="loading-spinner" class="spinner hidden">
+      <div class="spinner-circle"></div>
+    </div>
 
-</div>
+    <!-- Welcome / Empty State -->
+    <div id="empty-state" class="empty-state">
+      <div class="empty-state-icon">🌤️</div>
+      <h2 class="empty-state-title">Welcome to Weather Dashboard</h2>
+      <p class="empty-state-subtitle">Search for any city to see current weather conditions, temperature, and air
+        quality.</p>
+      <div class="empty-state-steps">
+        <div class="empty-state-step">
+          <span class="step-icon">🔍</span>
+          <span>Search by city name</span>
+        </div>
+        <div class="empty-state-step">
+          <span class="step-icon">📍</span>
+          <span>Use your current location</span>
+        </div>
+        <div class="empty-state-step">
+          <span class="step-icon">🌡️</span>
+          <span>Toggle °C / °F units</span>
+        </div>
+      </div>
+    </div>
 
-<div class="airquality">
-  <button>AQ-check</button>
-</div>
+    <!-- Actual Weather Data (hidden until loaded) -->
+    <div id="weather-data" class="hidden">
+      <h2 id="name">City</h2>
+      <p id="temp">-- °C</p>
+      <p id="condition"></p>
+      <img id="icon" alt="">
+    </div>
 
-<div id="aq-result"></div>
-<script src="script.js"></script>
+  </div>
+
+  <div class="airquality hidden" id="airquality-section">
+    <button>AQ-check</button>
+  </div>
+
+  <div id="aq-result"></div>
+  <script src="script.js"></script>
 
 </body>
 
